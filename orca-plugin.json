@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 2,
+  "id": "pdf-annotator",
+  "name": "PDF Annotator",
+  "version": "0.1.0",
+  "description": "View PDFs, select text to build a batch annotation queue, and send all quotes & comments directly to your active Orca Chat or CLI agent.",
+  "author": {
+    "name": "akaganeite",
+    "url": "https://github.com/akaganeite"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/akaganeite/pdf-annotator",
+  "homepage": "https://github.com/akaganeite/pdf-annotator",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/main.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "terminal:send" },
+    { "kind": "storage:own" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "pdf-annotator",
+        "title": "PDF Annotator",
+        "extensions": [
+          ".pdf"
+        ],
+        "priority": "default",
+        "contentKind": "bytes",
+        "entry": "editor/index.html",
+        "frame": "isolated"
+      }
+    ]
+  }
+}
