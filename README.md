@@ -2,41 +2,48 @@
 
 An [Orca](https://github.com/stablyai/orca) plugin that opens any `.pdf` file in an offline `pdf.js` viewer with **select-to-quote popovers**, a **persistent batch annotation queue**, and **one-click delivery to your active Orca Chat or CLI agent** (Codex, Antigravity, Claude Code, etc.).
 
-一款面向 Orca 的轻量级 `.pdf` 批注插件：离线渲染 PDF，鼠标划词自动弹出 Quote 批注浮窗，支持**先攒一批批注再一键发送**给当前工作区活跃的 Chat 或 CLI Agent。
+## Features
 
-## Features / 功能特性
+- **Offline PDF Rendering**: Bundles `pdfjs-dist` (`4.10.38`) locally with zero external network requests, automatic fit-to-width on open, zoom controls, page navigation, and automatic Orca light/dark theme sync.
+- **Select-to-Quote Popover**: Highlight any text on a PDF page to open a floating quote and comment box (`Ctrl+Enter` / `Cmd+Enter` to add to the queue).
+- **Batch Annotation Queue**:
+  - Collect multiple page-anchored quotes (`P1`, `P2`, ...) and edit comments inline before sending.
+  - Click any queued annotation card to jump directly back to its page.
+  - Persists unsent queues per document in plugin storage (`storage:own`).
+  - Customize the shared top-level instruction prepended to the batch.
+- **Direct Agent Delivery**:
+  - Automatically discovers active **structured Chat agents** and **CLI terminal agents** in your current Orca workspace.
+  - One-click **Send to Agent** delivers all queued annotations as structured Markdown, alongside a one-click **Copy All** clipboard fallback.
 
-- **Offline PDF Rendering**：Bundles `pdfjs-dist` (`4.10.38`) locally with zero external network requests, auto fit-to-width, zoom controls, page jump, and Orca light/dark theme sync.
-- **Select-to-Quote Popover**：Select any text on a PDF page to pop up a floating quote & comment box (`Ctrl+Enter` / `Cmd+Enter` to add to queue).
-- **Batch Annotation Queue（「先攒一批批注再一键发送」）**：
-  - Collect multiple page-anchored quotes (`P1`, `P2`, ...) and edit comments inline.
-  - Click any queued annotation to jump back to its exact page.
-  - Persists per-document queues in plugin storage (`storage:own`).
-- **Direct Agent Delivery**：
-  - Auto-discovers active **Chat agents** and **CLI terminal agents** in your current Orca workspace.
-  - One-click **Send to Agent** sends all queued annotations as structured Markdown, plus a **Copy All** clipboard fallback.
-
-## Install / 安装
+## Installation
 
 ```bash
 orca plugin install akaganeite/pdf-annotator
 ```
 
-On Linux outside an Orca terminal, use `orca-ide`:
+On Linux outside an Orca-managed terminal, use `orca-ide`:
 
 ```bash
 orca-ide plugin install akaganeite/pdf-annotator
 ```
 
-Orca will print the requested permissions and an `--approve <fingerprint>` command to confirm installation.
+Orca will display the requested permissions and an `--approve <fingerprint>` command to confirm installation.
 
-## Permissions / 权限说明
+## Usage
+
+1. Open any `.pdf` file inside an Orca workspace — **PDF Annotator** opens it by default.
+2. Drag to select text on any page; a floating popover appears above your selection.
+3. Optionally type a comment and press `Ctrl+Enter` (`Cmd+Enter` on macOS) or click **Add to Queue**.
+4. Repeat across pages to build your batch of annotations in the right-hand queue.
+5. Select your target **Chat** or **CLI** agent at the bottom right and click **Send to Agent** (or **Copy All** to paste manually).
+
+## Permissions
 
 - `workspace:read` — Read the focused workspace context.
 - `agent:read` — List active agents in the current workspace.
 - `terminal:send` — Send formatted annotations to a selected CLI terminal agent.
 - `storage:own` — Persist unsent annotation queues per PDF document.
-- `notifications:show` — Show a desktop confirmation when annotations are delivered.
+- `notifications:show` — Show a desktop notification when annotations are delivered.
 
 ## License
 
