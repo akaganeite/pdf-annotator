@@ -149,6 +149,58 @@ body {
 
 .pdf-page canvas {
   display: block;
+  position: relative;
+  z-index: 0;
+}
+
+.highlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pdf-highlight-rect {
+  position: absolute;
+  background: rgba(250, 204, 21, 0.42);
+  border-bottom: 2px solid rgba(217, 119, 6, 0.6);
+  border-radius: 2px;
+  mix-blend-mode: multiply;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pdf-highlight-rect.active {
+  background: rgba(251, 146, 60, 0.55);
+  border-bottom-color: #ea580c;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.35);
+}
+
+.pdf-highlight-pin {
+  position: absolute;
+  transform: translate(-100%, -20%);
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+.pdf-highlight-pin:hover,
+.pdf-highlight-pin.active {
+  background: #ea580c;
+  transform: translate(-100%, -20%) scale(1.08);
+}
+
+.annotation-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .page-num-tag {

@@ -12,22 +12,22 @@
       <section class="viewer-pane">
         <header class="toolbar">
           <div class="toolbar-group">
-            <button id="btn-prev" class="btn icon-btn" title="上一页">◀</button>
+            <button id="btn-prev" class="btn icon-btn" title="Previous page">◀</button>
             <span class="page-indicator">
-              <input id="page-input" type="number" min="1" value="1" aria-label="当前页" />
+              <input id="page-input" type="number" min="1" value="1" aria-label="Current page" />
               <span>/</span>
               <span id="page-total">-</span>
             </span>
-            <button id="btn-next" class="btn icon-btn" title="下一页">▶</button>
+            <button id="btn-next" class="btn icon-btn" title="Next page">▶</button>
           </div>
           <div class="toolbar-group">
-            <button id="btn-zoom-out" class="btn icon-btn" title="缩小">−</button>
+            <button id="btn-zoom-out" class="btn icon-btn" title="Zoom out">−</button>
             <span id="zoom-label" class="zoom-label">120%</span>
-            <button id="btn-zoom-in" class="btn icon-btn" title="放大">+</button>
-            <button id="btn-fit" class="btn" title="适应宽度">适应宽度</button>
+            <button id="btn-zoom-in" class="btn icon-btn" title="Zoom in">+</button>
+            <button id="btn-fit" class="btn" title="Fit width">Fit Width</button>
           </div>
           <div class="toolbar-group toolbar-status">
-            <span id="viewer-status" class="status-text">正在加载 PDF...</span>
+            <span id="viewer-status" class="status-text">Loading PDF...</span>
           </div>
         </header>
 
@@ -58,42 +58,38 @@
       <aside class="queue-pane">
         <header class="queue-header">
           <div class="queue-title-row">
-            <h2>批注队列 <span id="queue-count" class="count-pill">0</span></h2>
-            <button id="btn-clear-queue" class="btn btn-ghost btn-sm" title="清空全部批注">清空</button>
+            <h2><span id="queue-title-text">Annotations</span> <span id="queue-count" class="count-pill">0</span></h2>
+            <button id="btn-clear-queue" class="btn btn-ghost btn-sm" title="Clear all annotations">Clear</button>
           </div>
-          <p class="queue-hint">在左侧 PDF 划选文字即可弹出 Quote 批注框，攒齐后一键发送给当前 Agent。</p>
+          <p id="queue-hint" class="queue-hint">Select text on the PDF to queue quotes, then send all at once.</p>
         </header>
 
         <div class="global-prompt-box">
-          <label for="global-instruction">统一前置说明（可选）</label>
+          <label id="global-instruction-label" for="global-instruction">Shared Instruction (optional)</label>
           <textarea
             id="global-instruction"
             rows="2"
-            placeholder="例如：请根据以下 PDF 批注逐条修改对应 .tex 源码，并汇总改动点："
-          >请根据以下 PDF 批注逐条检查并修改对应源码，完成后给出修改摘要：</textarea>
+            placeholder=""
+          ></textarea>
         </div>
 
-        <div id="queue-list" class="queue-list">
-          <div class="empty-state">
-            暂无批注。<br />在左侧 PDF 页面上拖动鼠标划选文字即可添加。
-          </div>
-        </div>
+        <div id="queue-list" class="queue-list"></div>
 
         <footer class="queue-footer">
           <div class="agent-picker-row">
-            <label for="agent-select">目标 Agent</label>
+            <label id="agent-select-label" for="agent-select">Target Agent</label>
             <div class="agent-select-wrap">
               <select id="agent-select">
-                <option value="">正在获取活跃 Agent...</option>
+                <option value="">Loading agents...</option>
               </select>
-              <button id="btn-refresh-agents" class="btn icon-btn" title="刷新当前工作区 Agent 列表">↻</button>
+              <button id="btn-refresh-agents" class="btn icon-btn" title="Refresh active agents">↻</button>
             </div>
           </div>
 
           <div class="send-actions">
-            <button id="btn-copy-all" class="btn" title="复制全部批注 Markdown">复制全部</button>
-            <button id="btn-send-all" class="btn btn-primary" title="将全部批注一键发送给选中的 Agent">
-              一键发送给 Agent
+            <button id="btn-copy-all" class="btn" title="Copy all annotations as Markdown">Copy All</button>
+            <button id="btn-send-all" class="btn btn-primary" title="Send all queued annotations to selected agent">
+              Send to Agent
             </button>
           </div>
 
